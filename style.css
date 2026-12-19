@@ -1,0 +1,1739 @@
+/* Colors live here so you can change the whole vibe in one spot */
+/* ===== BASICS ===== */
+:root {
+  --bg: #0d0d0d;
+  --text: #f5eaea;
+  --accent: #e10600;
+  --accent-dark: #8b0000;
+  --blue: #4da6ff;
+  --purple: #9b4dff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+section {
+  padding: 4rem 1.5rem;
+  text-align: center;
+}
+
+h1, h2 { font-family: 'Playfair Display', serif; }
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(160deg, rgba(42, 0, 0, 0.75), rgba(0, 0, 0, 0.6));
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  margin: 0.5rem 0;
+}
+
+
+.small-text {
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+/* ===== BUTTONS (shared) ===== */
+button {
+  font-family: inherit;
+  font-size: 1.2rem;
+  padding: 0.9rem 2rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+  transform: scale(1.08);
+  background: var(--accent-dark);
+}
+
+.hidden { display: none !important; }
+
+/* ===== SONGS (animated) ===== */
+/* Each card stores its color as R, G, B numbers in --c */
+.red-song  { --c: 225, 6, 0; }
+.blue-song { --c: 77, 166, 255; }
+
+.song {
+  max-width: 800px;
+  margin: 3rem auto;
+  padding: 2rem 1.5rem;
+  background: rgba(20, 20, 20, 0.7);
+  border: 1px solid rgba(var(--c), 0.5);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(var(--c), 0.25);
+
+  /* Starts hidden and low; JavaScript adds .visible when she scrolls to it */
+  opacity: 0;
+  transform: translateY(60px) scale(0.95);
+  transition: opacity 0.8s, transform 0.8s, box-shadow 0.4s;
+}
+
+.song.visible { opacity: 1; transform: none; }
+.song:hover { box-shadow: 0 0 55px rgba(var(--c), 0.5); }
+
+.song-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.song-info { text-align: left; }
+
+.song h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin: 0 0 0.6rem;
+  text-shadow: 0 0 14px rgba(var(--c), 0.7);
+}
+
+/* Spinning vinyl record. The shine strips are what make the spin visible */
+.vinyl {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgb(var(--c)) 0 14%, #111 15% 20%, transparent 21%),
+    conic-gradient(transparent 0 20%, rgba(255,255,255,0.25) 25%, transparent 30% 70%, rgba(255,255,255,0.25) 75%, transparent 80%),
+    repeating-radial-gradient(circle, #1a1a1a 0 3px, #0a0a0a 3px 6px);
+  box-shadow: 0 0 25px rgba(var(--c), 0.6);
+  animation: spin 4s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Equalizer bars */
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 30px;
+}
+
+.eq span {
+  width: 5px;
+  height: 100%;
+  background: rgb(var(--c));
+  border-radius: 3px;
+  transform-origin: bottom;
+  animation: bounce 0.9s ease-in-out infinite;
+}
+
+.eq span:nth-child(2) { animation-delay: 0.15s; }
+.eq span:nth-child(3) { animation-delay: 0.3s; }
+.eq span:nth-child(4) { animation-delay: 0.45s; }
+.eq span:nth-child(5) { animation-delay: 0.6s; }
+
+@keyframes bounce {
+  0%, 100% { transform: scaleY(0.2); }
+  50%      { transform: scaleY(1); }
+}
+
+/* Lyric rows, fading out at both edges */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  margin-top: 1.2rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.ticker p {
+  display: inline-block;
+  margin: 0;
+  padding-left: 100%;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: rgb(var(--c));
+  text-shadow: 0 0 14px rgba(var(--c), 0.7);
+  animation: scroll 18s linear infinite;
+}
+
+/* Second row: outlined text, going the other way, a bit slower */
+.ticker.reverse p {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(var(--c));
+  text-shadow: none;
+  animation-direction: reverse;
+  animation-duration: 24s;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ===== GIFT CARDS ===== */
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+#gift-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.card {
+  width: 280px;
+  padding: 2rem;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  background: #1a1a1a;
+  animation: pop 0.5s ease backwards;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card:nth-child(2) { animation-delay: 0.3s; }
+
+.big {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 2.2rem;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--accent);
+  text-shadow: 0 0 18px rgba(225, 6, 0, 0.6);
+}
+
+.note {
+  font-family: 'Caveat', cursive;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.highlight {
+  color: var(--accent);
+  text-decoration: underline wavy var(--accent);
+}
+
+/* ===== QUIZ ===== */
+#quiz-box { max-width: 500px; margin: 2rem auto 0; }
+
+#question {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+}
+
+#options { display: grid; gap: 0.8rem; margin: 1.5rem 0; }
+
+.option {
+  background: transparent;
+  border: 2px solid var(--accent);
+  font-size: 1rem;
+}
+
+.option:hover { background: var(--accent-dark); }
+.option:disabled { opacity: 0.5; cursor: default; transform: none; }
+/* ===== QUIZ ANIMATIONS ===== */
+#quiz-box { position: relative; }
+
+/* Progress bar */
+#progress {
+  height: 6px;
+  background: #222;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+#progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent), var(--purple), var(--blue));
+  box-shadow: 0 0 10px var(--purple);
+  transition: width 0.6s ease;
+}
+
+/* Question drops in, sharpening from blurry */
+#question.enter { animation: questionIn 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes questionIn {
+  from { opacity: 0; transform: translateY(-25px) scale(0.92); filter: blur(8px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Options fly in from alternating sides (the delays are set in JavaScript) */
+.option { animation: optionInLeft 0.5s ease backwards; }
+.option:nth-child(even) { animation-name: optionInRight; }
+
+@keyframes optionInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes optionInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Right answer: green pulse. Wrong answer: shake */
+.option.correct {
+  border-color: #2ecc71;
+  background: rgba(46, 204, 113, 0.15);
+  animation: correctPulse 0.8s ease;
+}
+
+.option.wrong {
+  background: #3a0000;
+  text-decoration: line-through;
+  animation: shake 0.5s ease;
+}
+
+/* The picked answers stay bright while the other options dim */
+.option.correct, .option.wrong { opacity: 1; }
+
+@keyframes correctPulse {
+  0%   { transform: scale(1); box-shadow: 0 0 0 rgba(46, 204, 113, 0); }
+  40%  { transform: scale(1.08); box-shadow: 0 0 35px 8px rgba(46, 204, 113, 0.8); }
+  100% { transform: scale(1); box-shadow: 0 0 15px rgba(46, 204, 113, 0.4); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-12px); }
+  40% { transform: translateX(12px); }
+  60% { transform: translateX(-8px); }
+  80% { transform: translateX(8px); }
+}
+
+/* Comment text and the Next button bounce in */
+#feedback.pop,
+#next-btn { animation: bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@keyframes bounceIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: none; }
+}
+
+#feedback { min-height: 1.5rem; font-weight: 500; }
+
+/* ===== PHOTO SLIDESHOW ===== */
+#photos { overflow-x: clip; }
+
+.slideshow {
+  position: relative;
+  max-width: 500px;
+  margin: 2rem auto 0;
+  perspective: 1000px;
+}
+
+.slide { display: none; }
+.slide.active { display: block; }
+
+.slide.from-right { animation: slideInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.slide.from-left  { animation: slideInLeft 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+
+@keyframes slideInRight {
+  0%   { opacity: 0; transform: translateX(120px) rotateY(-70deg) scale(0.7); filter: blur(12px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateX(0) rotateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes slideInLeft {
+  0%   { opacity: 0; transform: translateX(-120px) rotateY(70deg) scale(0.7); filter: blur(12px); }
+  60%  { opacity: 1; filter: blur(0); }
+  100% { opacity: 1; transform: translateX(0) rotateY(0) scale(1); filter: blur(0); }
+}
+
+.slide img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+}
+
+.slide.active img { animation: glow 1s ease-out; }
+
+@keyframes glow {
+  0%   { box-shadow: 0 0 0 rgba(225, 6, 0, 0); }
+  40%  { box-shadow: 0 0 45px 10px rgba(225, 6, 0, 0.7); }
+  100% { box-shadow: 0 0 20px rgba(225, 6, 0, 0.25); }
+}
+
+.caption {
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  margin-top: 0.6rem;
+}
+
+.arrow {
+  position: absolute;
+  top: 225px;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: 1.8rem;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+.arrow:hover { transform: translateY(-50%) scale(1.1); }
+
+.prev { left: -1.5rem; }
+.next { right: -1.5rem; }
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  font-size: 1.4rem;
+  animation: float-away 1s ease-out forwards;
+}
+
+@keyframes float-away {
+  from { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  to   { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.4); }
+}
+/* ===== ROASTS & QUOTES ===== */
+.sub { opacity: 0.7; }
+
+/* ===== ROAST ANIMATIONS ===== */
+#roasts { overflow: hidden; }  /* stops the shockwave from adding a sideways scrollbar */
+
+#roast-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 2.5rem 0 2rem;
+}
+
+/* The button: red-to-purple, pulsing like it's holding energy */
+#roast-btn {
+  position: relative;
+  z-index: 2;
+  font-size: 1.4rem;
+  padding: 1.1rem 2.8rem;
+  background: linear-gradient(135deg, var(--accent), var(--purple));
+  animation: btnPulse 2s ease-in-out infinite;
+}
+
+#roast-btn:hover { filter: brightness(1.2); }
+
+@keyframes btnPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(225, 6, 0, 0.5); }
+  50%      { box-shadow: 0 0 45px 8px rgba(155, 77, 255, 0.7); }
+}
+
+/* Charging: shakes harder and glows hotter until it's white */
+#roast-btn.charging { animation: charge 0.6s linear forwards; }
+
+@keyframes charge {
+  0%   { transform: translate(0, 0) scale(1); }
+  20%  { transform: translate(-3px, 2px) scale(1.05); }
+  40%  { transform: translate(3px, -2px) scale(1.1); }
+  60%  { transform: translate(-4px, -3px) scale(1.15); }
+  80%  { transform: translate(4px, 3px) scale(1.2); box-shadow: 0 0 60px 20px rgba(155, 77, 255, 0.9); }
+  100% { transform: translate(0, 0) scale(1.25); box-shadow: 0 0 90px 35px rgba(255, 255, 255, 0.95); }
+}
+
+/* Shockwave ring blasting outward from the button */
+.shockwave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 4px solid var(--purple);
+  box-shadow: 0 0 25px var(--purple), inset 0 0 25px var(--purple);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.shockwave.go { animation: shock 0.9s ease-out; }
+
+@keyframes shock {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(18); }
+}
+
+/* Full-screen flash at the moment of impact */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff, rgba(155, 77, 255, 0.6) 50%, transparent 75%);
+  animation: flash 0.5s ease-out forwards;
+}
+
+@keyframes flash {
+  from { opacity: 0.9; }
+  to   { opacity: 0; }
+}
+
+/* The roast card: red glow on the left, blue on the right, purple border */
+#roast-card {
+  max-width: 640px;
+  margin: 2rem auto 0;
+  padding: 2rem 1.8rem;
+  background: rgba(20, 20, 20, 0.85);
+  border: 2px solid var(--purple);
+  border-radius: 18px;
+  box-shadow: -8px 0 30px rgba(225, 6, 0, 0.5), 8px 0 30px rgba(77, 166, 255, 0.5);
+}
+
+/* Slams in from huge and blurry, then rattles into place */
+#roast-card.slam { animation: slam 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); }
+
+@keyframes slam {
+  0%   { opacity: 0; transform: scale(2.2) rotate(-4deg); filter: blur(10px); }
+  60%  { opacity: 1; transform: scale(0.96) rotate(1deg); filter: blur(0); }
+  75%  { transform: translate(-6px, 4px); }
+  88%  { transform: translate(5px, -3px); }
+  100% { transform: none; }
+}
+
+/* The roast text: red and blue ghosting, with a glitch on arrival */
+#roast-text {
+  margin: 0;
+  min-height: 4rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  color: #fff;
+  text-shadow: -2px 0 var(--accent), 2px 0 var(--blue);
+}
+
+#roast-text.glitch { animation: glitch 0.45s steps(2); }
+
+@keyframes glitch {
+  0%   { text-shadow: -5px 0 var(--accent), 5px 0 var(--blue); }
+  25%  { transform: translate(-3px, 1px) skewX(6deg); }
+  50%  { transform: translate(3px, -1px) skewX(-6deg); text-shadow: 5px 0 var(--accent), -5px 0 var(--blue); }
+  75%  { transform: translate(-2px, 0); }
+  100% { transform: none; text-shadow: -2px 0 var(--accent), 2px 0 var(--blue); }
+}
+
+/* Blinking cursor while the text types */
+#roast-text.typing::after {
+  content: "▌";
+  color: var(--accent);
+  animation: blink 0.5s steps(1) infinite;
+}
+
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  max-width: 900px;
+  margin: 2rem auto 0;
+}
+
+.quote-card {
+  margin: 0;
+  padding: 2rem 1.5rem;
+  background: #1a1a1a;
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.quote-card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 10px 30px rgba(225, 6, 0, 0.3);
+}
+
+.quote-card p {
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+.quote-card cite {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+/* ===== THEME: RED + BLUE = PURPLE ===== */
+#hero { position: relative; overflow: hidden; }
+
+/* Keeps the text above the orbs */
+#hero { position: relative; overflow: hidden; }
+
+/* Keeps the text above the orbs and rays */
+#hero > *:not(.orb):not(.rays):not(.crow):not(.eye):not(.moon) { position: relative; z-index: 2; }
+
+.orb {
+  position: absolute;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.red-orb {
+  left: 0;
+  background: radial-gradient(circle, #ff8a8a, var(--accent) 60%, transparent 72%);
+  box-shadow: 0 0 60px 20px rgba(225, 6, 0, 0.6);
+  animation: redIn 6s ease-in-out infinite;
+}
+
+.blue-orb {
+  right: 0;
+  background: radial-gradient(circle, #cdeeff, var(--blue) 60%, transparent 72%);
+  box-shadow: 0 0 60px 20px rgba(77, 166, 255, 0.6);
+  animation: blueIn 6s ease-in-out infinite;
+}
+
+/* Red arrives, turns purple when they meet, then returns to red */
+@keyframes redIn {
+  0%   { transform: translate(-100%, -50%) scale(1); filter: hue-rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  45%  { transform: translate(calc(50vw - 70px), -50%) scale(1); filter: hue-rotate(0deg); opacity: 1; }
+  52%  { transform: translate(calc(50vw - 70px), -50%) scale(1.5); filter: hue-rotate(-90deg); opacity: 1; }
+  68%  { transform: translate(calc(50vw - 70px), -50%) scale(1.3); filter: hue-rotate(-90deg); opacity: 1; }
+  85%  { transform: translate(calc(50vw - 70px), -50%) scale(1); filter: hue-rotate(0deg); opacity: 1; }
+  95%, 100% { transform: translate(calc(50vw - 70px), -50%) scale(1); filter: hue-rotate(0deg); opacity: 0; }
+}
+
+/* Blue arrives, then gets absorbed into the red */
+@keyframes blueIn {
+  0%   { transform: translate(100%, -50%) scale(1); opacity: 0; }
+  10%  { opacity: 1; }
+  45%  { transform: translate(calc(-50vw + 70px), -50%) scale(1); opacity: 1; }
+  52%, 100% { transform: translate(calc(-50vw + 70px), -50%) scale(0.3); opacity: 0; }
+}
+
+/* ===== PHOTON RAYS ===== */
+.rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+}
+
+.ray {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--len);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #f1deff 70%, #ffffff);
+  box-shadow: 0 0 8px 1px var(--purple);
+  transform-origin: 0 50%;
+  opacity: 0;
+  animation: shoot 6s ease-out infinite;
+}
+
+/* Each ray is rotated to its own angle, then flies outward along it */
+@keyframes shoot {
+  0%, 51%   { opacity: 0; transform: rotate(var(--a)) translateX(30px); }
+  54%       { opacity: 1; }
+  75%, 100% { opacity: 0; transform: rotate(var(--a)) translateX(380px); }
+}
+
+/* Her name in a red-purple-blue gradient (replace your old "h1 em" rule) */
+h1 em {
+  background: linear-gradient(90deg, var(--accent), var(--purple), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* A red-purple-blue underline under every section title */
+h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 3px;
+  margin: 0.6rem auto 0;
+  background: var(--accent);
+}
+/* ===== QUOTE AURAS ===== */
+/* Each card stores its glow color (as R, G, B numbers) in --aura */
+.quote-card:nth-child(3n+1) { --aura: 225, 6, 0; }     /* left: red */
+.quote-card:nth-child(3n+2) { --aura: 155, 77, 255; }  /* middle: purple */
+.quote-card:nth-child(3n)   { --aura: 77, 166, 255; }  /* right: blue */
+
+.quote-card {
+  border-left-color: rgb(var(--aura));
+  animation: breathe 3.5s ease-in-out infinite;
+}
+
+/* The glow slowly pulses, like an aura */
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 25px rgba(var(--aura), 0.3); }
+  50%      { box-shadow: 0 0 45px 6px rgba(var(--aura), 0.6); }
+}
+/* ===== FLOATING SPARKS ===== */
+#sparks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none; /* clicks pass straight through */
+}
+
+/* Puts every section above the sparks */
+section {
+  position: relative;
+  z-index: 1;
+}
+/* ===== PURPLE BACKGROUND, RADIATING FROM THE ORB ===== */
+#hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200vmax;            /* huge, so it can flood the whole hero */
+  height: 200vmax;
+  border-radius: 50%;
+  z-index: 0;                /* above the red background, below the orbs and text */
+  background: radial-gradient(
+    circle,
+    rgba(230, 190, 255, 1) 0%,    /* bright core at the orb */
+    rgba(120, 40, 200, 0.9) 25%,
+    rgba(55, 8, 105, 0.85) 50%,
+    transparent 70%                  /* soft edge, no hard line */
+  );
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  animation: purpleBg 6s ease-in-out infinite;
+}
+
+/* Starts as a dot at the orb, spreads outward, holds, then fades to red */
+@keyframes purpleBg {
+  0%, 44%   { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+  52%       { opacity: 1; }
+  62%       { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  68%       { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  85%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+}
+/* ===== ANIMATED GIFT BOX ===== */
+#gift-stage {
+  position: relative;       /* confetti is positioned inside this */
+  display: flex;
+  justify-content: center;
+  margin: 3rem 0 1rem;
+}
+
+#gift-box {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  cursor: pointer;
+  animation: wiggle 2.5s ease-in-out infinite;   /* invites a click */
+}
+
+
+@keyframes wiggle {
+  0%, 60%, 100% { transform: rotate(0); }
+  66% { transform: rotate(-8deg); }
+  72% { transform: rotate(8deg); }
+  78% { transform: rotate(-6deg); }
+  84% { transform: rotate(6deg); }
+  90% { transform: rotate(0); }
+}
+
+/* The box itself */
+.gift-body {
+  position: absolute;
+  bottom: 0;
+  left: 5px;
+  right: 5px;
+  height: 95px;
+  background: linear-gradient(var(--accent), var(--accent-dark));
+  border-radius: 0 0 10px 10px;
+  box-shadow: 0 0 30px rgba(225, 6, 0, 0.5);
+}
+
+/* The lid, which flies off when the box opens */
+.gift-lid {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  z-index: 3;
+  background: linear-gradient(#ff4a3d, var(--accent));
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(225, 6, 0, 0.5);
+  
+}
+
+
+/* Blue ribbon down the middle of both the lid and the box */
+.gift-body::before,
+.gift-lid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 26px;
+  margin-left: -13px;
+  background: linear-gradient(90deg, #2f7fd1, var(--blue), #2f7fd1);
+}
+
+/* The bow: two loops on top of the lid */
+.bow {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  width: 52px;
+  height: 28px;
+  margin-left: -26px;
+}
+
+.bow::before, .bow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  border: 6px solid var(--blue);
+}
+
+.bow::before { left: 0;  border-radius: 50% 50% 0 50%; transform: rotate(-10deg); }
+.bow::after  { right: 0; border-radius: 50% 50% 50% 0; transform: rotate(10deg); }
+
+/* The beam of light that shoots up out of the box */
+.gift-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 90px;
+  width: 20px;
+  height: 0;
+  transform: translateX(-50%);
+  background: linear-gradient(to top, rgba(155, 77, 255, 0.95), rgba(77, 166, 255, 0));
+  filter: blur(8px);
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 1;
+  transition: height 0.6s ease 0.2s, width 0.6s ease 0.2s, opacity 0.6s ease 0.2s;
+}
+
+#gift-box.open .gift-glow {
+  width: 90px;
+  height: 230px;
+  opacity: 1;
+}
+
+
+
+.player {
+  display: block;
+  margin-top: 1.5rem;
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 0 25px rgba(var(--c), 0.35);
+}
+/* ===== ASTHETIC QUOTE CARDS ===== */
+.quote-grid { counter-reset: q; }   /* starts the No. 01, 02, 03 numbering */
+
+.quote-card {
+  position: relative;
+  overflow: hidden;
+  counter-increment: q;
+  padding: 3.4rem 1.6rem 1.6rem;
+  background: linear-gradient(145deg, rgba(var(--aura), 0.14), rgba(14, 14, 14, 0.82));
+  backdrop-filter: blur(6px);           /* frosted glass: the sparks blur behind it */
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(var(--aura), 0.4);
+  border-radius: 18px;
+  animation: none;
+  transition: transform 0.15s ease-out, box-shadow 0.4s;
+}
+
+/* Cards start invisible and enter when scrolled to (JavaScript adds .visible) */
+.quote-card:not(.visible) { opacity: 0; }
+
+.quote-card.visible {
+  animation:
+    quoteIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards,
+    breathe 3.5s ease-in-out infinite;
+}
+
+@keyframes quoteIn {
+  from { opacity: 0; transform: translateY(50px) rotate(-3deg) scale(0.9); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+.quote-card:hover { transform: none; }  /* the tilt is handled by JavaScript now */
+
+/* Giant glowing quotation mark in the corner */
+.quote-card::before {
+  content: "\201C";
+  position: absolute;
+  top: 0.2rem;
+  left: 1rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 6.5rem;
+  line-height: 1;
+  color: rgba(var(--aura), 0.4);
+  text-shadow: 0 0 25px rgba(var(--aura), 0.8);
+  pointer-events: none;
+}
+
+/* A shiny streak that sweeps across on hover */
+.quote-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.quote-card:hover::after { animation: shine 0.9s ease; }
+
+@keyframes shine { to { left: 130%; } }
+
+.quote-card p {
+  position: relative;
+  color: #fff;
+  text-shadow: 0 0 14px rgba(var(--aura), 0.55);
+}
+
+/* Small caps label with a numbered "No. 01 ·" prefix */
+.quote-card cite {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(var(--aura), 0.35);
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.quote-card cite::before {
+  content: "No. " counter(q, decimal-leading-zero) " · ";
+  color: rgb(var(--aura));
+  font-weight: 700;
+}
+/* ===== THE TWO MENACES ===== */
+.duo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 2.5rem auto 0;
+}
+
+/* Each card stores its color as R, G, B numbers in --c */
+.gojo-card  { --c: 77, 166, 255; }
+.sylus-card { --c: 225, 6, 0; }
+
+.duo-card {
+  position: relative;
+  padding: 1.5rem;
+  background: linear-gradient(160deg, rgba(var(--c), 0.16), rgba(14, 14, 14, 0.85));
+  border: 1px solid rgba(var(--c), 0.5);
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(var(--c), 0.3);
+  cursor: pointer;
+
+  /* Starts hidden; JavaScript adds .visible when she scrolls to it */
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s, transform 0.5s, box-shadow 0.3s;
+}
+
+.duo-card.visible { opacity: 1; transform: none; }
+
+.duo-card.visible:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 55px rgba(var(--c), 0.6);
+}
+
+.duo-img {
+  height: 340px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid rgba(var(--c), 0.7);
+}
+
+.duo-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s;
+}
+
+.duo-card:hover .duo-img img { transform: scale(1.08); }
+
+.duo-card h3 {
+  margin: 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  text-shadow: 0 0 16px rgba(var(--c), 0.8);
+}
+
+.duo-tag { margin: 0.3rem 0 1.2rem; font-style: italic; opacity: 0.75; }
+
+/* Stat bars that fill up when the card appears */
+.stat {
+  margin: 0.7rem 0;
+  text-align: left;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.bar {
+  height: 8px;
+  margin-top: 0.3rem;
+  background: #222;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, rgba(var(--c), 0.5), rgb(var(--c)));
+  box-shadow: 0 0 10px rgb(var(--c));
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.duo-card.visible .bar i { width: var(--w); }
+
+/* Ripple that spreads out from wherever she clicks */
+.duo-ring {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border-radius: 50%;
+  border: 3px solid rgb(var(--c));
+  box-shadow: 0 0 20px rgb(var(--c));
+  pointer-events: none;
+  animation: ringOut 0.8s ease-out forwards;
+}
+
+@keyframes ringOut {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(9); }
+}
+/* ===== INTRO ===== */
+body.locked { overflow: hidden; }
+
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  text-align: center;
+  background: radial-gradient(circle, #14001f, #000 70%);
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 1.2s ease-in-out;
+}
+
+/* The screen shrinks to a point in the center and the site is revealed */
+#intro.leave { clip-path: circle(0% at 50% 50%); pointer-events: none; }
+
+#intro-title {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  letter-spacing: 0.1em;
+  text-shadow: -3px 0 var(--accent), 3px 0 var(--blue), 0 0 40px var(--purple);
+  animation: introIn 2s ease-out backwards;
+}
+
+@keyframes introIn {
+  from { opacity: 0; letter-spacing: 1em; filter: blur(12px); }
+  to   { opacity: 1; letter-spacing: 0.1em; filter: blur(0); }
+}
+
+#intro-sub {
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 2rem;
+  color: var(--purple);
+  text-shadow: 0 0 18px var(--purple);
+  animation: introSub 1s ease-out 1.2s backwards;
+}
+
+#intro button { animation: introSub 1s ease-out 2s backwards; }
+
+@keyframes introSub {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+.cursor-orb {
+   transition: scale 0.4s ease, opacity 0.3s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: screen;
+}
+
+.red-cursor  { background: var(--accent); box-shadow: 0 0 14px 4px rgba(225, 6, 0, 0.8); }
+.blue-cursor { background: var(--blue);   box-shadow: 0 0 14px 4px rgba(77, 166, 255, 0.8); }
+/* ===== EYES: RED (RIGHT) AND BLUE (LEFT) ===== */
+.eye {
+  position: absolute;
+  z-index: 1;
+  top: 12%;
+  right: 8%;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff6a5e 0%, var(--accent) 55%, #5a0000 100%);
+  animation: eyeGlow 3s ease-in-out infinite, blink 6s infinite;
+}
+
+.pupil {
+  position: absolute;
+  left: calc(50% - 4px);
+  top: calc(50% - 15px);
+  width: 8px;
+  height: 30px;
+  border-radius: 50%;
+  background: #000;
+  transition: transform 0.12s ease-out;
+}
+
+/* The blue eye: round glowing pupil instead of a slit */
+.eye.blue-eye {
+  left: 8%;
+  right: auto;
+  background: radial-gradient(circle, #ffffff 0%, #bfe6ff 25%, var(--blue) 65%, #0a3a7a 100%);
+  animation: blueEyeGlow 3s ease-in-out infinite, blink 6s infinite 0.4s;
+}
+
+.blue-eye .pupil {
+  left: calc(50% - 7px);
+  top: calc(50% - 7px);
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  box-shadow: 0 0 14px 4px #fff;
+}
+
+@keyframes eyeGlow {
+  0%, 100% { box-shadow: 0 0 25px 6px rgba(225, 6, 0, 0.6); }
+  50%      { box-shadow: 0 0 50px 16px rgba(225, 6, 0, 0.9); }
+}
+
+@keyframes blueEyeGlow {
+  0%, 100% { box-shadow: 0 0 25px 6px rgba(77, 166, 255, 0.6); }
+  50%      { box-shadow: 0 0 50px 16px rgba(77, 166, 255, 0.9); }
+}
+
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95%           { transform: scaleY(0.08); }
+}
+
+/* ===== BLOOD MOON ===== */
+.moon {
+  position: absolute;
+  z-index: 0;
+  right: 6%;
+  bottom: -90px;
+  width: min(420px, 70vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 120, 100, 0.55), transparent 45%),
+    radial-gradient(circle, #a30000 0%, #5a0000 65%, #2a0000 100%);
+  animation: moonPulse 6s ease-in-out infinite;
+}
+
+@keyframes moonPulse {
+  0%, 100% { box-shadow: 0 0 100px 30px rgba(225, 6, 0, 0.35); }
+  50%      { box-shadow: 0 0 160px 60px rgba(225, 6, 0, 0.6); }
+}
+/* ===== PERSONNEL FILE ===== */
+.file {
+  position: relative;
+  max-width: 640px;
+  margin: 2.5rem auto 0;
+  padding: 2rem 1.6rem;
+  text-align: left;
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(160deg, #1a0505, #0b0b0b);
+  border: 1px solid rgba(225, 6, 0, 0.5);
+  border-radius: 6px;
+  box-shadow: 0 0 40px rgba(225, 6, 0, 0.3);
+}
+
+.file-head { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: flex-start; }
+
+.file-photo {
+  width: 150px;
+  height: 190px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  filter: grayscale(0.6) contrast(1.1);
+}
+
+.file-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.file-meta { flex: 1; min-width: 200px; }
+.file-meta p, .file-note { margin: 0.5rem 0; line-height: 1.9; }
+
+/* Black bars: the text is black on black until she hovers or taps */
+.redact {
+  display: inline-block;
+  padding: 0 0.4rem;
+  background: #000;
+  color: #000;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(225, 6, 0, 0.5);
+  cursor: pointer;
+  transition: background 0.4s, color 0.4s;
+}
+
+.redact:hover, .redact.open { background: transparent; color: #fff; }
+
+/* The APPROVED stamp slams down when the file scrolls into view */
+.stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.2rem 0.9rem;
+  border: 4px solid var(--accent);
+  border-radius: 6px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.2em;
+  opacity: 0;
+  transform: rotate(12deg) scale(3);
+}
+
+.file.visible .stamp { animation: stampIn 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) 0.6s forwards; }
+
+@keyframes stampIn {
+  from { opacity: 0; transform: rotate(12deg) scale(3); }
+  to   { opacity: 0.9; transform: rotate(12deg) scale(1); }
+}
+/* A glowing red slash at the top of every section except the hero */
+section:not(#hero)::before {
+  content: "";
+  display: block;
+  width: min(320px, 60%);
+  height: 2px;
+  margin: 0 auto 2.5rem;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 14px var(--accent);
+}
+
+.tagline { min-height: 1.6em; transition: opacity 0.6s; }
+
+/* ===== ENVELOPES ===== */
+.gojo-env  { --c: 77, 166, 255; }
+.sylus-env { --c: 225, 6, 0; }
+.me-env    { --c: 155, 77, 255; }
+
+.envelopes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3.5rem;
+  margin-top: 3rem;
+  padding-bottom: 2.5rem;
+}
+
+.envelope {
+  position: relative;
+  width: 220px;
+  height: 150px;
+  cursor: pointer;
+  perspective: 700px;
+  transition: scale 0.3s, rotate 0.3s;   /* hover uses scale and rotate so it doesn't fight the bobbing */
+}
+
+.envelope:hover { scale: 1.06; rotate: -2deg; }
+
+.envelope:nth-child(2) { --d: 0.2s; }
+.envelope:nth-child(3) { --d: 0.4s; }
+
+/* Hidden until scrolled to, then drops in and bobs forever */
+.envelope:not(.visible) { opacity: 0; }
+
+.envelope.visible {
+  animation:
+    envDrop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) backwards,
+    bob 4s ease-in-out calc(var(--d, 0s) + 0.9s) infinite;
+}
+
+@keyframes envDrop {
+  from { opacity: 0; transform: translateY(-120px) rotate(-12deg) scale(0.7); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-10px) rotate(1deg); }
+}
+
+/* Back of the envelope */
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(var(--c), 0.35), #120808);
+  border: 1px solid rgba(var(--c), 0.8);
+  border-radius: 6px;
+  box-shadow: 0 0 30px rgba(var(--c), 0.45);
+}
+
+/* The letter inside: hidden behind the front until it slides out */
+.env-paper {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 10px;
+  height: 130px;
+  z-index: 1;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 14px, rgba(var(--c), 0.35) 14px 15px),
+    linear-gradient(180deg, #fff, #e9dede);
+  border-radius: 4px;
+  box-shadow: 0 0 20px rgba(var(--c), 0.6);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope.open .env-paper {
+  transform: translateY(-105px);
+  transition-delay: 1s;           /* waits for the flap to finish opening */
+}
+
+/* Front pocket, with a V-shaped notch at the top */
+.env-front {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(160deg, rgba(var(--c), 0.55), rgba(var(--c), 0.25));
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+/* The flap, hinged on the top edge */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  background: linear-gradient(180deg, rgba(var(--c), 0.7), rgba(var(--c), 0.35));
+  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  transform-origin: top;
+  transition: transform 0.6s ease, z-index 0s;
+}
+
+/* Flips open, then drops behind the letter so the letter can rise past it */
+.envelope.open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+  transition-delay: 0.4s, 1s;     /* one delay for transform, one for z-index */
+}
+
+/* The wax seal */
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  background: radial-gradient(circle at 35% 30%, rgb(var(--c)), rgba(var(--c), 0.6) 60%, #000 140%);
+  animation: sealPulse 2.5s ease-in-out infinite;
+}
+
+.seal svg { width: 26px; fill: #1a0000; }
+
+@keyframes sealPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(var(--c), 0.7), inset 0 -3px 6px rgba(0, 0, 0, 0.5); }
+  50%      { box-shadow: 0 0 30px 6px rgba(var(--c), 1), inset 0 -3px 6px rgba(0, 0, 0, 0.5); }
+}
+
+/* Opening: the seal wobbles harder and harder, then bursts away */
+.envelope.open .seal { animation: sealBreak 0.6s ease forwards; }
+
+@keyframes sealBreak {
+  0%   { transform: scale(1) rotate(0); opacity: 1; }
+  20%  { transform: scale(1.15) rotate(-14deg); }
+  40%  { transform: scale(1.15) rotate(14deg); }
+  60%  { transform: scale(1.2) rotate(-10deg); opacity: 1; }
+  100% { transform: scale(1.8) rotate(25deg); opacity: 0; }
+}
+
+/* A shockwave ring that expands from the seal */
+.envelope::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  border: 3px solid rgb(var(--c));
+  box-shadow: 0 0 20px rgb(var(--c));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.envelope.open::after { animation: sealRing 0.8s ease-out 0.3s; }
+
+@keyframes sealRing {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(6); }
+}
+
+/* Emoji from the burst must show above the envelope layers */
+.envelope .sparkle { z-index: 10; }
+
+.env-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2.4rem;
+  margin: 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  color: rgb(var(--c));
+  text-shadow: 0 0 14px rgba(var(--c), 0.7);
+}
+
+/* ===== THE LETTER ===== */
+#letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(6px);
+}
+
+#letter {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 3rem 2rem 2rem;
+  text-align: left;
+  background: linear-gradient(160deg, rgba(var(--c), 0.18), #0c0c0c 70%);
+  border: 1px solid rgba(var(--c), 0.7);
+  border-radius: 14px;
+  box-shadow: 0 0 60px rgba(var(--c), 0.45);
+  transform-origin: top center;
+  animation: unfold 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes unfold {
+  from { opacity: 0; transform: scaleY(0.1) translateY(-40px); }
+  to   { opacity: 1; transform: none; }
+}
+
+#letter-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  font-size: 1rem;
+  border-radius: 50%;
+  background: rgba(var(--c), 0.25);
+  border: 1px solid rgba(var(--c), 0.8);
+}
+
+#letter-from {
+  margin: 0 0 1rem;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: rgb(var(--c));
+  text-shadow: 0 0 14px rgba(var(--c), 0.8);
+}
+
+#letter-text {
+  margin: 0;
+  min-height: 8rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.7rem;
+  line-height: 1.35;
+  white-space: pre-line;   /* keeps your paragraph breaks */
+  cursor: pointer;
+}
+
+#letter-text.typing::after {
+  content: "▌";
+  color: rgb(var(--c));
+  animation: caret 0.5s steps(1) infinite;
+}
+
+@keyframes caret { 50% { opacity: 0; } }
+
+/* Stops the page behind the letter from scrolling (you may already have this from the intro) */
+body.locked { overflow: hidden; }
+/* ===== HOLLOW PURPLE ===== */
+.purple-cursor {
+  width: 36px;
+  height: 36px;
+  background: radial-gradient(circle, #f1deff 0%, var(--purple) 55%, #3a0a7a 100%);
+  box-shadow: 0 0 30px 10px rgba(155, 77, 255, 0.9), 0 0 70px 25px rgba(155, 77, 255, 0.5);
+  scale: 0;
+  opacity: 0;
+  transition: scale 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s;
+}
+
+/* Charging: red and blue swell as they spiral in */
+body.hp-charge .red-cursor,
+body.hp-charge .blue-cursor { scale: 1.8; }
+
+/* Collision: they vanish into the purple sphere */
+body.hp-purple .red-cursor,
+body.hp-purple .blue-cursor { scale: 0.2; opacity: 0; }
+
+body.hp-purple .purple-cursor { scale: 1; opacity: 1; }
+
+/* Release: the sphere expands and fades out */
+body.hp-blast .purple-cursor {
+  scale: 7;
+  opacity: 0;
+  transition: scale 0.5s ease-out, opacity 0.5s ease-out;
+}
+
+.hp-ring {
+  position: fixed;
+  z-index: 998;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 4px solid var(--purple);
+  box-shadow: 0 0 30px var(--purple), inset 0 0 30px var(--purple);
+  pointer-events: none;
+  animation: hpRing 0.9s ease-out forwards;
+}
+
+@keyframes hpRing {
+  from { opacity: 1; transform: scale(1); }
+  to   { opacity: 0; transform: scale(30); }
+}
+
+.hp-ray {
+  position: fixed;
+  z-index: 998;
+  width: var(--len);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #f1deff 70%, #fff);
+  box-shadow: 0 0 8px 1px var(--purple);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  animation: hpShoot 0.7s ease-out forwards;
+}
+
+@keyframes hpShoot {
+  from { opacity: 1; transform: rotate(var(--a)) translateX(20px); }
+  to   { opacity: 0; transform: rotate(var(--a)) translateX(260px); }
+}
+/* ===== BETTER GIFT OPENING ===== */
+#gift { overflow-x: clip; }   /* stops flying confetti from adding a sideways scrollbar */
+
+/* Keeps the text and cards above the light rays */
+#gift h2, #gift .sub, #gift-cards { position: relative; z-index: 2; }
+
+/* 1. Charge-up: shakes harder, swells, and glows */
+#gift-box.charging { animation: giftCharge 0.7s linear forwards; }
+
+@keyframes giftCharge {
+  0%   { transform: translate(0, 0) rotate(0) scale(1); }
+  15%  { transform: translate(-4px, 2px) rotate(-3deg) scale(1.03); }
+  30%  { transform: translate(4px, -2px) rotate(3deg) scale(1.06); }
+  45%  { transform: translate(-5px, 3px) rotate(-4deg) scale(1.09); }
+  60%  { transform: translate(5px, -3px) rotate(4deg) scale(1.12); }
+  80%  { transform: translate(-6px, 2px) rotate(-5deg) scale(1.15); }
+  100% { transform: translate(0, 0) rotate(0) scale(1.18); filter: brightness(1.5); }
+}
+
+#gift-box.charging .gift-body {
+  box-shadow: 0 0 70px 25px rgba(155, 77, 255, 0.95);
+  transition: box-shadow 0.7s;
+}
+
+/* 2. The box pops, and its body squashes like jelly */
+#gift-box.open { animation: boxPop 0.6s ease; }
+
+@keyframes boxPop {
+  0%   { transform: scale(1.18); }
+  30%  { transform: scale(0.88, 1.12); }
+  60%  { transform: scale(1.06, 0.95); }
+  100% { transform: none; }
+}
+
+
+
+@keyframes jelly {
+  0%   { transform: scale(1.1, 0.8); }
+  30%  { transform: scale(0.92, 1.1); }
+  60%  { transform: scale(1.04, 0.97); }
+  100% { transform: none; }
+}
+
+/* 3. The lid spins off into the air and tumbles away */
+#gift-box.open .gift-lid { animation: lidFly 1.1s ease-out forwards; }
+
+@keyframes lidFly {
+  0%   { transform: translate(0, 0) rotate(0); opacity: 1; }
+  35%  { transform: translate(-30px, -140px) rotate(-60deg); opacity: 1; }
+  100% { transform: translate(-130px, 60px) rotate(-220deg); opacity: 0; }
+}
+
+/* 4. Spinning rays of red and blue light behind the box */
+#gift-box::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(460px, 90vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: 0.2;
+  opacity: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    rgba(77, 166, 255, 0.45) 0 6deg,
+    transparent 6deg 20deg,
+    rgba(225, 6, 0, 0.45) 20deg 26deg,
+    transparent 26deg 40deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 15%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 15%, transparent 68%);
+  transition: opacity 0.6s, scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: raySpin 14s linear infinite;
+}
+
+#gift-box.open::before { opacity: 1; scale: 1; }
+
+@keyframes raySpin { to { transform: rotate(360deg); } }
+
+/* 5. Confetti that flies up and falls back down */
+.confetti {
+  position: absolute;
+  z-index: 5;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  pointer-events: none;
+  animation: confettiFly 2s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes confettiFly {
+  0%   { opacity: 1; transform: translate(0, 0) rotate(0); }
+  45%  { opacity: 1; transform: translate(var(--dx), var(--up)) rotate(calc(var(--rot) * 0.5)); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.25), var(--down)) rotate(var(--rot)); }
+}
+
+/* 6. Cards launch out of the box in an arc, then float and shine */
+#gift-cards { perspective: 800px; }
+
+#gift-cards .card:nth-child(1) {
+  --d: 0.15s;
+  box-shadow: 0 0 30px rgba(225, 6, 0, 0.4);
+}
+
+#gift-cards .card:nth-child(2) {
+  --d: 0.5s;
+  border-color: var(--blue);
+  box-shadow: 0 0 30px rgba(77, 166, 255, 0.4);
+}
+
+#gift-cards .card {
+  position: relative;
+  overflow: hidden;
+  animation:
+    cardLaunch 1s cubic-bezier(0.34, 1.3, 0.64, 1) var(--d) backwards,
+    cardFloat 4s ease-in-out calc(var(--d) + 1s) infinite;
+}
+
+@keyframes cardLaunch {
+  0%   { opacity: 0; transform: translateY(-300px) scale(0.3) rotate(-25deg); }
+  60%  { opacity: 1; transform: translateY(18px) scale(1.08) rotate(4deg); }
+  80%  { transform: translateY(-8px) rotate(-2deg); }
+  100% { transform: none; }
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* A shiny streak sweeps across each card once it lands */
+#gift-cards .card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+  transform: skewX(-20deg);
+  animation: cardShine 1.2s ease calc(var(--d) + 1s);
+}
+
+@keyframes cardShine { to { left: 130%; } }
