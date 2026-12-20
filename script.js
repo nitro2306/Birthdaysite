@@ -33,6 +33,36 @@ const questions = [
     ],
     answer: 3
   },
+  {
+    q: "Gojo and Sylus both show up at your door at 2am. Who do you let in?",
+    options: [
+      { text: "Gojo", comment: "Gojo first. Sylus is now standing outside in the rain looking at the sky all dramatic with a tear going down his cheek, and that's on you." },
+      { text: "Sylus", comment: "Sylus first. Gojo is outside being dramatic about it." },
+      { text: "Both, obviously", comment: "Correct. A woman of taste,zero self-control and absolute loneliness." },
+      { text: "Neither, I'm asleep", comment: "Dont lie to me, yk your ahh was up at 2am." },
+    ],
+    answer: 2
+  },
+  {
+    q: "What should be your reaction to this website?",
+    options: [
+      { text: "Cry a little", comment: "*in walter whites voice* you're god damn right!" },
+      { text: "Say thank you to the person who made it", comment: "YOU BETTER. Atleast you have manners. Barely." },
+      { text: "Close the tab and act like it doesnt exist.", comment: "Wrong. lets see how it feels when i block you -_-" },
+      { text: "Demand a sequel", comment: "Wrong, Blud thinks i am gonna make her website for her next bday... and you are probaly right ._." },
+    ],
+    answer: 1
+  },
+  {
+    q: "Someone gives you a gift. What's your first reaction?",
+    options: [
+      { text: "Thank you!", comment: "Correct. Growth. I'm so proud I could cry." },
+      { text: "You shouldn't have...", comment: "Wrong. I absolutely should have, and I did." },
+      { text: "I feel guiltyy", comment: "Wrong.Guilt declined. Just take the damn gift." },
+      { text: "noooooo!", comment: "Wrong. it is not a gift-receiving word. have some manners" },
+    ],
+    answer: 0
+  },
 ];
 
 let current = 0;
@@ -368,6 +398,7 @@ function toggleGift() {
       giftBox.classList.add('open');
       giftOpen = true;
       giftCards.classList.remove('hidden');
+      guiltZone.classList.remove('hidden');      // shows the guilt button
       giftHint.textContent = 'tap again to close';
       giftConfetti();
       giftBusy = false;
@@ -376,6 +407,7 @@ function toggleGift() {
     giftOpen = false;
     giftBox.classList.remove('open');
     giftCards.classList.add('hidden');
+    guiltZone.classList.add('hidden');           // hides the guilt button
     giftHint.textContent = 'tap the box';
     giftBusy = false;
   }
@@ -393,9 +425,14 @@ giftBox.addEventListener('keydown', function (e) {
 
 // ===== ROAST GENERATOR =====
 const roasts = [
-  "Roast number 1 goes here.",
-  "Roast number 2 goes here.",
-  "Roast number 3 goes here.",
+  "Listens to a song about howling for love and wonders why the neighbors have questions.",,
+  "Sylus says: a crow would have replied to my message faster.(Gotta say for once him and i are on the same page)",,
+  "you talk about wanting to kiss girls and wonder why people think you are Bi -_-",
+  "Her relationship with chocolate is more stable than her relationship with her sleep schedule.",
+  "ZOO. Yes, we all know the joke. No, I won't explain it here. This website is public.",
+  "Her relationship status: situationship with two fictional men who can't text back, so at least they're consistent.",
+  "She's not lonely, she's 'selectively available', mostly to a screen... mostly to fictional men who dont know she exixts",
+  "you have the audacity to laugh at my love life while here you are still being an 'Anime lover' and having a 'God complex'"
 ];
 
 const roastBtn = document.getElementById('roast-btn');
@@ -599,13 +636,6 @@ document.addEventListener('mousemove', function (e) {
   });
 });
 
-// ===== CLICK THE MOON: A FLOCK OF CROWS TAKES OFF =====
-const moon = document.querySelector('.moon');
-moon.addEventListener('click', function () {
-  for (let i = 0; i < 8; i++) {
-    setTimeout(spawnCrow, i * 180);
-  }
-});
 // ===== PERSONNEL FILE =====
 // Tapping a black bar reveals it (hover doesn't exist on phones)
 document.querySelectorAll('.redact').forEach(function (el) {
@@ -830,4 +860,90 @@ letterOverlay.addEventListener('click', function (e) {
 
 document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') closeLetter();
+});
+// ===== CLICK THE MOON: A FLOCK TAKES OFF FROM IT =====
+const moonEl = document.querySelector('.moon');
+const heroEl = document.getElementById('hero');
+
+moonEl.addEventListener('click', function () {
+  // Works out where the moon's center is, relative to the hero
+  const h = heroEl.getBoundingClientRect();
+  const m = moonEl.getBoundingClientRect();
+  const x = m.left - h.left + m.width / 2;
+  const y = m.top - h.top + m.height / 2;
+
+  // Restarts the flare animation on every click
+  moonEl.classList.remove('flare');
+  void moonEl.offsetWidth;
+  moonEl.classList.add('flare');
+
+  // 14 crows, launched one after another, 90ms apart
+  for (let i = 0; i < 14; i++) {
+    setTimeout(function () {
+      const crow = document.createElement('div');
+      crow.className = 'moon-crow';
+      crow.innerHTML = '<svg viewBox="0 0 60 30"><path d="M0 18 Q14 0 30 18 Q46 0 60 18 Q46 14 30 30 Q14 14 0 18Z"/></svg>';
+
+      const size = 26 + Math.random() * 34;
+      crow.style.width = size + 'px';
+      crow.style.left = (x - size / 2 + (Math.random() * 80 - 40)) + 'px';
+      crow.style.top = (y - size / 4 + (Math.random() * 80 - 40)) + 'px';
+
+      // Each crow flies off in its own direction, mostly upward
+      crow.style.setProperty('--dx', (Math.random() * 700 - 350) + 'px');
+      crow.style.setProperty('--dy', (-(Math.random() * 450 + 150)) + 'px');
+      crow.style.setProperty('--t', (2.2 + Math.random() * 1.5) + 's');
+
+      heroEl.appendChild(crow);
+      setTimeout(function () { crow.remove(); }, 4000);
+    }, i * 90);
+  }
+});
+// ===== "I FEEL GUILTY" BUTTON =====
+const guiltZone = document.getElementById('guilt-zone');
+const guiltBtn = document.getElementById('guilt-btn');
+const guiltCount = document.getElementById('guilt-count');
+const giftSection = document.getElementById('gift');
+let guiltClicks = 0;
+
+const deniedLines = [
+  "guilt denied",
+  "sorry rejected",
+  "no refunds",
+  "you owe nothing",
+  "request declined",
+  "nice try",
+  "still a gift",
+  "objection overruled",
+  "guilt not accepted",
+  "accept the chocolate"
+];
+
+guiltBtn.addEventListener('click', function () {
+  guiltClicks++;
+
+  // Slams a stamp somewhere near the middle of the screen
+  const stamp = document.createElement('div');
+  stamp.className = 'denied';
+  stamp.textContent = deniedLines[Math.floor(Math.random() * deniedLines.length)];
+  stamp.style.left = (35 + Math.random() * 30) + '%';
+  stamp.style.top = (30 + Math.random() * 40) + '%';
+  stamp.style.setProperty('--rot', (Math.random() * 24 - 12) + 'deg');
+  document.body.appendChild(stamp);
+  setTimeout(function () { stamp.remove(); }, 1800);
+
+  // The thud (restarts the animation on every click)
+  giftSection.classList.remove('thud');
+  void giftSection.offsetWidth;
+  giftSection.classList.add('thud');
+
+  // The running count, with a few milestones
+  if (guiltClicks >= 10) {
+    guiltCount.textContent = "ok. the guilt has been officially revoked. enjoy your chocolate. 🍫";
+    if (guiltClicks === 10) giftConfetti();   // reuses the confetti from the gift
+  } else if (guiltClicks >= 5) {
+    guiltCount.textContent = "guilt denied: " + guiltClicks + " times (it's losing)";
+  } else {
+    guiltCount.textContent = "guilt denied: " + guiltClicks + (guiltClicks === 1 ? " time" : " times");
+  }
 });

@@ -586,7 +586,7 @@ button:hover {
 #hero { position: relative; overflow: hidden; }
 
 /* Keeps the text above the orbs and rays */
-#hero > *:not(.orb):not(.rays):not(.crow):not(.eye):not(.moon) { position: relative; z-index: 2; }
+#hero > *:not(.orb):not(.rays):not(.crow):not(.eye):not(.moon):not(.moon-crow) { position: relative; z-index: 2; }
 
 .orb {
   position: absolute;
@@ -678,9 +678,10 @@ h2::after {
 }
 /* ===== QUOTE AURAS ===== */
 /* Each card stores its glow color (as R, G, B numbers) in --aura */
-.quote-card:nth-child(3n+1) { --aura: 225, 6, 0; }     /* left: red */
-.quote-card:nth-child(3n+2) { --aura: 155, 77, 255; }  /* middle: purple */
-.quote-card:nth-child(3n)   { --aura: 77, 166, 255; }  /* right: blue */
+.quote-card { --aura: 155, 77, 255; }                  /* fallback so no card is ever without a glow */
+.quote-card:nth-child(3n+1) { --aura: 225, 6, 0; }     /* red */
+.quote-card:nth-child(3n+2) { --aura: 155, 77, 255; }  /* purple */
+.quote-card:nth-child(3n)   { --aura: 77, 166, 255; }  /* blue */
 
 .quote-card {
   border-left-color: rgb(var(--aura));
@@ -1737,3 +1738,85 @@ body.hp-blast .purple-cursor {
 }
 
 @keyframes cardShine { to { left: 130%; } }
+/* ===== MOON FLOCK ===== */
+.moon-crow {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  animation: moonCrowFly var(--t) cubic-bezier(0.2, 0.6, 0.3, 1) forwards;
+}
+
+.moon-crow svg {
+  display: block;
+  width: 100%;
+  fill: #0a0000;
+  filter: drop-shadow(0 0 6px rgba(225, 6, 0, 0.9));
+  animation: flap 0.25s ease-in-out infinite alternate;   /* fast wing beats */
+}
+
+@keyframes moonCrowFly {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.3); }
+  10%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.2); }
+}
+
+/* The moon flares bright red when clicked */
+.moon.flare { animation: moonFlare 0.9s ease-out; }
+
+@keyframes moonFlare {
+  0%   { filter: brightness(1); }
+  25%  { filter: brightness(1.8) saturate(1.3); box-shadow: 0 0 220px 90px rgba(225, 6, 0, 0.9); }
+  100% { filter: brightness(1); }
+}
+/* ===== GUILT DENIED ===== */
+#guilt-zone { margin-top: 2.5rem; position: relative; z-index: 2; }
+
+#guilt-count {
+  min-height: 1.6rem;
+  margin-top: 1rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  opacity: 0.85;
+}
+
+/* The stamp: slams in huge, settles, holds, then fades */
+.denied {
+  position: fixed;
+  z-index: 600;
+  padding: 0.3rem 1.2rem;
+  border: 6px solid var(--accent);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--accent);
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+  font-size: clamp(1.6rem, 6vw, 3rem);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 14px rgba(225, 6, 0, 0.8);
+  box-shadow: 0 0 30px rgba(225, 6, 0, 0.6), inset 0 0 20px rgba(225, 6, 0, 0.4);
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(var(--rot));
+  animation: deniedSlam 1.8s ease-out forwards;
+}
+
+@keyframes deniedSlam {
+  0%   { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scale(4); }
+  12%  { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot)) scale(1); }
+  18%  { transform: translate(-50%, -50%) rotate(var(--rot)) scale(1.08); }
+  24%  { transform: translate(-50%, -50%) rotate(var(--rot)) scale(1); }
+  75%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scale(1); }
+}
+
+/* A little jolt of the whole gift section on impact */
+#gift.thud { animation: thud 0.25s ease-out; }
+
+@keyframes thud {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-6px, 5px); }
+  50%  { transform: translate(5px, -4px); }
+  75%  { transform: translate(-3px, 2px); }
+  100% { transform: translate(0, 0); }
+}
