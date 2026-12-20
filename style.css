@@ -659,12 +659,35 @@ button:hover {
   75%, 100% { opacity: 0; transform: rotate(var(--a)) translateX(380px); }
 }
 
-/* Her name in a red-purple-blue gradient (replace your old "h1 em" rule) */
+/* Her name: a red-purple-blue gradient that keeps flowing */
 h1 em {
-  background: linear-gradient(90deg, var(--accent), var(--purple), var(--blue));
+  background: linear-gradient(90deg, var(--accent), var(--purple), var(--blue), var(--purple), var(--accent));
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: nameFlow 5s linear infinite;
+}
+
+@keyframes nameFlow {
+  to { background-position: 200% 0; }
+}
+
+/* "Happy Birthday,": a bright streak sweeps across the text */
+#hero h1 {
+  background: linear-gradient(110deg, #d8cccc 0%, #d8cccc 42%, #ffffff 50%, #d8cccc 58%, #d8cccc 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(155, 77, 255, 0.45));
+  animation: shimmer 5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 100% 0; }
+  60%  { background-position: 0% 0; }    /* the streak crosses the text */
+  100% { background-position: 0% 0; }    /* then pauses before the next pass */
 }
 
 /* A red-purple-blue underline under every section title */
@@ -1820,3 +1843,174 @@ body.hp-blast .purple-cursor {
   75%  { transform: translate(-3px, 2px); }
   100% { transform: translate(0, 0); }
 }
+/* ===== THUMBNAIL STRIP ===== */
+.thumbs {
+  position: relative;
+  display: flex;
+  justify-content: safe center;
+  gap: 0.6rem;
+  max-width: 500px;
+  margin: 1.2rem auto 0;
+  padding: 0.6rem 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.thumbs::-webkit-scrollbar { display: none; }
+
+.thumb {
+  flex: 0 0 56px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.thumb:hover { opacity: 0.85; transform: translateY(-3px); }
+
+.thumb.active {
+  opacity: 1;
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(225, 6, 0, 0.8);
+  transform: translateY(-4px) scale(1.08);
+}
+/* ===== MOVING BACKGROUND MOOD ===== */
+:root { --mood-rgb: 225, 6, 0; }   /* JavaScript changes this as she scrolls */
+
+#mood {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(var(--mood-rgb), 0.30), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(var(--mood-rgb), 0.22), transparent 55%);
+}
+/* ===== PASSWORD GATE ===== */
+#gate {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;                       /* above the intro */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 40%, #1a0508, #000 70%);
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 1.2s ease-in-out;
+}
+
+/* Collapses into the center, like the intro does */
+#gate.leave { clip-path: circle(0% at 50% 50%); pointer-events: none; }
+
+.gate-box {
+  width: 100%;
+  max-width: 420px;
+  padding: 2.2rem 1.6rem;
+  text-align: center;
+  background: rgba(15, 15, 15, 0.8);
+  border: 1px solid rgba(225, 6, 0, 0.6);
+  border-radius: 16px;
+  box-shadow: 0 0 50px rgba(225, 6, 0, 0.35);
+  transition: border-color 0.5s, box-shadow 0.5s;
+}
+
+.gate-lock {
+  font-size: 3rem;
+  animation: lockPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes lockPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(225, 6, 0, 0.6)); }
+  50%      { filter: drop-shadow(0 0 22px rgba(225, 6, 0, 1)); }
+}
+
+.gate-title {
+  margin: 0.6rem 0 0;
+  font-family: 'Courier New', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-shadow: 0 0 14px rgba(225, 6, 0, 0.8);
+}
+
+.gate-sub {
+  margin: 0.3rem 0 1.4rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+#gate-input {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  text-align: center;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: #fff;
+  background: #0b0b0b;
+  border: 2px solid rgba(225, 6, 0, 0.6);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#gate-input:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 22px rgba(155, 77, 255, 0.7);
+}
+
+#gate-msg {
+  min-height: 1.6rem;
+  margin: 1rem 0 0;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+#gate-hint-btn {
+  margin-top: 0.6rem;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
+  background: transparent;
+  border: 1px solid var(--accent);
+}
+
+#gate-hint {
+  margin: 0.8rem 0 0;
+  font-family: 'Caveat', cursive;
+  font-size: 1.5rem;
+  color: var(--blue);
+}
+
+.gate-box.shake { animation: gateShake 0.45s ease; }
+
+@keyframes gateShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-14px); }
+  40% { transform: translateX(14px); }
+  60% { transform: translateX(-9px); }
+  80% { transform: translateX(9px); }
+}
+
+/* Success: everything turns green */
+#gate.granted .gate-box {
+  border-color: #2ecc71;
+  box-shadow: 0 0 60px rgba(46, 204, 113, 0.5);
+}
+
+#gate.granted .gate-title {
+  color: #2ecc71;
+  text-shadow: 0 0 14px rgba(46, 204, 113, 0.8);
+}
+
+/* Holds the intro's animations until the gate is gone, so she sees them play */
+body:has(#gate) #intro-title,
+body:has(#gate) #intro-sub,
+body:has(#gate) #intro button { animation-play-state: paused; }

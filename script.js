@@ -245,6 +245,7 @@ function showSlide(n, direction) {
   if (direction) slides[n].classList.add(direction);
   if (direction) sparkle();
   slideCount.textContent = (n + 1) + ' / ' + slides.length;
+  updateThumbs(n);   // new: highlights the matching thumbnail
 }
 
 document.getElementById('next-slide').addEventListener('click', function () {
@@ -425,13 +426,13 @@ giftBox.addEventListener('keydown', function (e) {
 
 // ===== ROAST GENERATOR =====
 const roasts = [
-  "Listens to a song about howling for love and wonders why the neighbors have questions.",,
-  "Sylus says: a crow would have replied to my message faster.(Gotta say for once him and i are on the same page)",,
+  "Listens to a song about howling for love and wonders why the neighbors have questions.",
+  "Sylus says: a crow would have replied to my message faster.(Gotta say for once him and i are on the same page)",
   "you talk about wanting to kiss girls and wonder why people think you are Bi -_-",
   "Her relationship with chocolate is more stable than her relationship with her sleep schedule.",
   "ZOO. Yes, we all know the joke. No, I won't explain it here. This website is public.",
   "Her relationship status: situationship with two fictional men who can't text back, so at least they're consistent.",
-  "She's not lonely, she's 'selectively available', mostly to a screen... mostly to fictional men who dont know she exixts",
+  "She's not lonely, she's 'selectively available', mostly to a screen... mostly to fictional men who dont know she exists",
   "you have the audacity to laugh at my love life while here you are still being an 'Anime lover' and having a 'God complex'"
 ];
 
@@ -440,7 +441,28 @@ const roastText = document.getElementById('roast-text');
 const roastCard = document.getElementById('roast-card');
 const roastStage = document.getElementById('roast-stage');
 const shockwave = document.querySelector('.shockwave');
-let lastRoast = -1;
+// A shuffled "deck": every roast shows once before any repeat
+let roastDeck = [];
+let lastShown = '';
+
+function nextRoast() {
+  if (roastDeck.length === 0) {
+    // Refill with every roast (skipping any blank entries), then shuffle
+    roastDeck = roasts.filter(function (r) { return r; });
+    for (let i = roastDeck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = roastDeck[i];
+      roastDeck[i] = roastDeck[j];
+      roastDeck[j] = tmp;
+    }
+    // Don't open the new round with the roast that just ended the last one
+    if (roastDeck.length > 1 && roastDeck[roastDeck.length - 1] === lastShown) {
+      roastDeck.unshift(roastDeck.pop());
+    }
+  }
+  lastShown = roastDeck.pop();
+  return lastShown;
+}
 let roastBusy = false;
 let typer;
 
@@ -487,12 +509,7 @@ roastBtn.addEventListener('click', function () {
   if (roastBusy) return;   // ignores clicks while it's mid-attack
   roastBusy = true;
 
-  // Pick a random roast, never the same one twice in a row
-  let pick;
-  do {
-    pick = Math.floor(Math.random() * roasts.length);
-  } while (pick === lastRoast && roasts.length > 1);
-  lastRoast = pick;
+  const line = nextRoast();   // a roast she hasn't seen yet this round
 
   roastBtn.classList.add('charging');
 
@@ -506,7 +523,7 @@ roastBtn.addEventListener('click', function () {
     roastCard.classList.remove('hidden');
     replay(roastCard, 'slam');
     replay(roastText, 'glitch');
-    typeRoast(roasts[pick]);
+    typeRoast(line);
 
     roastBusy = false;
   }, 600);
@@ -751,9 +768,31 @@ Sylus ♡`
   },
   me: {
     from: "From me",
-    text: `Your real message goes here.
-
-This is the serious part, so say what you actually mean.`
+    text: `HAPPY BIRTHDAY ZOOOO!!!!
+    
+    Hiiii lol this letter is like the last thing i am doing on this website. I have been working on this website for around a week before your birthday.
+    I have spent 2am nights on this thing for 7days straight i really hope you liked this surprise(ig i did foreshadow it a little lol)
+    But enough of that, its your birthdayyyy yayyyyy. ik you probably aint in the mood to celebrate cuz of clat and all the other shit going on in your life,
+    and i aint gonna say that its wronge for you to feel that way, i honestly cant tell that ik how you feel after not performing as well as you hoped in clat
+    but i can say this.. ik how it feels to study and write a test but you dont get the marks you were hoping for and everyone around you tells you to your face "you dont study."
+    it can feel like it was all for nothing and you might start doubting... ik you wanted to shove the results in bala maams and priya maams faces and maybe even more people.
+    and now you cant... you still have slat tho and you said you dont want to get your hopes up becuz you're scared of dissapointment and thats fair anol..
+    but yk theres this magic that even the universe obeys? delusional optimissim and unwavering self belief... i am not asking you to get your hopes up... i am asking you to tell yourself 
+    you will crack slat, whats the worst that can happen? you dont crack it? that seems to already be the belief you are running on rn so no harm no foul in being a little delulu right?
+    if you fall down you dont stay down you get up and move towards your goal and if that seems to far you try to take the next step and then the next and then another one after that and so on you get what i mean.
+    And hey if you wanna talk about it or anything else going on in your life you are always welcomed to come to me, and yea yea ikik you feel weird about talking about that stuff with a guy but idc lol
+    if theres anything i can do to make it feel less weird TELL ME... its the least i can do for you.. expecially after all the bs you have had to deal with cuz of me lol(sorryyy)
+    
+    Enough of that, its your birthdayyy enjoy it mannn dont let life get you in a slump and enjoy the chocolates i am gonna get you hehehe and send me pics of the stuff you put thos gojo stickers that you are gonna get from me :)
+    
+    mf i hope you really have fun today and ik for a fact that you gonna be rich and financially free by 40 lol. how do ik that? ik you gonna achive thos cuz... ik you. you are one of the smartest most strongest people ik(i aint talking about physical strength chicken legs)
+    and if you ever lose a little confidence in yourself you are always welcome to borrow the confidence that i have on you
+    
+    alr alr happy birthdayy hope you get lots of sweets and peace today!
+    
+    smell ya later
+    Fazil
+    P.S: ignore the spelling mistakes ._.`
   }
 };
 
@@ -947,3 +986,75 @@ guiltBtn.addEventListener('click', function () {
     guiltCount.textContent = "guilt denied: " + guiltClicks + (guiltClicks === 1 ? " time" : " times");
   }
 });
+// ===== THUMBNAIL STRIP =====
+const thumbsBox = document.getElementById('thumbs');
+
+// Builds one thumbnail per slide, using the same photo
+slides.forEach(function (slide, index) {
+  const t = document.createElement('img');
+  t.src = slide.querySelector('img').getAttribute('src');
+  t.alt = '';
+  t.className = 'thumb';
+  t.addEventListener('click', function () {
+    if (index === slideIndex) return;
+    const direction = index > slideIndex ? 'from-right' : 'from-left';
+    slideIndex = index;
+    showSlide(index, direction);
+  });
+  thumbsBox.appendChild(t);
+});
+
+// Highlights the active thumbnail and slides the strip to center it
+function updateThumbs(n) {
+  const box = document.getElementById('thumbs');
+  const all = document.querySelectorAll('.thumb');
+  all.forEach(function (t, i) {
+    t.classList.toggle('active', i === n);
+  });
+  const active = all[n];
+  if (active) {
+    box.scrollTo({
+      left: active.offsetLeft - box.clientWidth / 2 + active.clientWidth / 2,
+      behavior: 'smooth'
+    });
+  }
+}
+
+updateThumbs(slideIndex);
+// ===== MOVING BACKGROUND MOOD =====
+const moodStops = [
+  [225, 6, 0],     // top of the page: Sylus red
+  [155, 77, 255],  // middle: Hollow Purple
+  [77, 166, 255]   // bottom: Gojo blue
+];
+
+function updateMood() {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+
+  // 0 to 1 blends red into purple, 1 to 2 blends purple into blue
+  const seg = p * 2;
+  const i = Math.min(Math.floor(seg), 1);
+  const t = seg - i;
+  const a = moodStops[i];
+  const b = moodStops[i + 1];
+
+  const rgb = a.map(function (v, k) {
+    return Math.round(v + (b[k] - v) * t);
+  });
+  document.documentElement.style.setProperty('--mood-rgb', rgb.join(', '));
+}
+
+// Waits for the next frame, so it doesn't run hundreds of times a second
+let moodTick = false;
+window.addEventListener('scroll', function () {
+  if (moodTick) return;
+  moodTick = true;
+  requestAnimationFrame(function () {
+    updateMood();
+    moodTick = false;
+  });
+});
+window.addEventListener('resize', updateMood);
+updateMood();
+btoa("5456")

@@ -9,11 +9,91 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
+  <div id="gate">
+  <div class="gate-box">
+    <div class="gate-lock" id="gate-lock">🔒</div>
+    <p class="gate-title" id="gate-title">ACCESS RESTRICTED</p>
+    <p class="gate-sub">Onychinus clearance required</p>
+    <input id="gate-input" type="text" placeholder="enter the password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="gate-btn">unlock</button>
+    <p id="gate-msg"></p>
+    <button id="gate-hint-btn" class="hidden">need a hint?</button>
+    <p id="gate-hint" class="hidden">(no.of times i have tried to get rid of you)+(dates of my bday + dates of your bday)+(no.of lads guys)</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  // Your password, scrambled with btoa(). Replace REPLACE_ME (see "Make your password" below).
+  // You can list more than one, for example if she might type it two different ways.
+  var accepted = ['NTQ1Ng=='];
+  var wrongLines = [
+    "wrong. the boss is watching.",
+    "nope. the crows are judging you.",
+    "incorrect. Gojo is laughing at you.",
+    "still wrong. think harder.",
+    "...do you actually know the password?"
+  ];
+
+  var gate = document.getElementById('gate');
+  var box = gate.querySelector('.gate-box');
+  var input = document.getElementById('gate-input');
+  var btn = document.getElementById('gate-btn');
+  var msg = document.getElementById('gate-msg');
+  var hintBtn = document.getElementById('gate-hint-btn');
+  var hint = document.getElementById('gate-hint');
+  var tries = 0;
+
+  // If she already got in during this visit (like after a refresh), skip the gate
+  try {
+    if (sessionStorage.getItem('unlocked') === 'yes') { gate.remove(); return; }
+  } catch (e) {}
+
+  function unlock() {
+    try { sessionStorage.setItem('unlocked', 'yes'); } catch (e) {}
+    gate.classList.add('granted');
+    document.getElementById('gate-lock').textContent = '🔓';
+    document.getElementById('gate-title').textContent = 'ACCESS GRANTED';
+    msg.textContent = '';
+    setTimeout(function () { gate.classList.add('leave'); }, 900);   // collapses into the center
+    setTimeout(function () { gate.remove(); }, 2200);
+  }
+
+  function fail() {
+    tries++;
+    msg.textContent = wrongLines[(tries - 1) % wrongLines.length];
+    box.classList.remove('shake');
+    void box.offsetWidth;            // restarts the shake animation
+    box.classList.add('shake');
+    input.select();
+    if (tries >= 3) hintBtn.classList.remove('hidden');
+  }
+
+  function check() {
+    var guess = input.value.trim().toLowerCase();
+    var ok = false;
+    try { ok = accepted.indexOf(btoa(guess)) !== -1; } catch (e) {}
+    if (ok) { unlock(); } else { fail(); }
+  }
+
+  btn.addEventListener('click', check);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') check();
+  });
+  hintBtn.addEventListener('click', function () {
+    hint.classList.remove('hidden');
+    hintBtn.classList.add('hidden');
+  });
+
+  input.focus();
+})();
+</script>
   <div id="intro">
   <h1 id="intro-title">Domain Expansion</h1>
   <p id="intro-sub">Infinite Birthday</p>
   <button onclick="document.getElementById('intro').classList.add('leave'); document.body.classList.remove('locked');">enter</button>
 </div>
+<div id="mood"></div>
 <canvas id="sparks"></canvas>
   <section id="hero">
 
@@ -140,6 +220,8 @@
     <button class="arrow next" id="next-slide">›</button>
   </div>
 
+  <div class="thumbs" id="thumbs"></div>
+
   <p id="slide-count"></p>
 </section>
 
@@ -183,7 +265,7 @@
 
   <!-- optional third card -->
   <div class="card">
-    <p class="note"><span class="highlight">no guilt allowed.</span> you don't owe me anything. this is a gift, not a loan.</p>
+    <p class="note"><span class="highlight">no guilt allowed.</span> you don't owe me anything. this is a gift.</p>
   </div>
 </div>
 
