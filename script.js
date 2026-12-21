@@ -17,7 +17,7 @@ const questions = [
     q: "what are you?",
     options: [
       { text: "zoooooooooooooooooo", comment: "hehehe ofc you are a zoophile" },
-      { text: "1 out of the 8 billion people on earth", comment: "good atleast seems to know that you arent special(false, you are)" },
+      { text: "1 out of the 8 billion people on earth", comment: "good atleast you seem to know that you arent special(false, you are)" },
       { text: "alone", comment: "with the desperation you showing lately... i dont blame you for choosing this" },
       { text: "an absolute degenerate", comment: "the way you speak of fic men.. you deserved to be called that" },
     ],
